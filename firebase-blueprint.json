@@ -1,0 +1,460 @@
+{
+  "entities": {
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Private user account metadata including verified email and role.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "username": { "type": "string", "minLength": 3, "maxLength": 24, "pattern": "^[A-Za-z0-9_]{3,24}$" },
+        "usernameLower": { "type": "string", "minLength": 3, "maxLength": 24, "pattern": "^[a-z0-9_]{3,24}$" },
+        "role": { "type": "string", "enum": ["admin", "member"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "username", "usernameLower", "role", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public community profile for a POSKO member without PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "username": { "type": "string", "minLength": 3, "maxLength": 24, "pattern": "^[A-Za-z0-9_]{3,24}$" },
+        "role": { "type": "string", "enum": ["admin", "member"] },
+        "joined": { "type": "string", "minLength": 10, "maxLength": 10 },
+        "bio": { "type": "string", "maxLength": 160 },
+        "displayName": { "type": "string", "maxLength": 48 },
+        "headline": { "type": "string", "maxLength": 80 },
+        "location": { "type": "string", "maxLength": 48 },
+        "skills": { "type": "array" },
+        "links": { "type": "object" },
+        "bannerPreset": { "type": "string", "maxLength": 24 },
+        "bannerUrl": { "type": "string", "maxLength": 300 },
+        "pinnedTopicId": { "type": "string", "maxLength": 128 },
+        "settings": { "type": "object" },
+        "avatar": { "type": "string", "maxLength": 30 },
+        "avatarAsset": { "type": "object" },
+        "avatarOwned": { "type": "array" },
+        "coins": { "type": "integer" },
+        "topicsCount": { "type": "integer" },
+        "repliesCount": { "type": "integer" },
+        "checkinStreak": { "type": "integer" },
+        "lastCheckinDate": { "type": "string", "maxLength": 10 },
+        "bestAnswersCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "username", "role", "joined", "bio", "avatar", "avatarOwned", "coins", "topicsCount", "repliesCount", "createdAt", "updatedAt"]
+    },
+    "ForumNode": {
+      "title": "ForumNode",
+      "description": "A POSKO community category (Pos Jaga).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 2, "maxLength": 32, "pattern": "^[a-z0-9\\-]+$" },
+        "name": { "type": "string", "minLength": 3, "maxLength": 30 },
+        "desc": { "type": "string", "maxLength": 120 },
+        "order": { "type": "integer" },
+        "color": { "type": "string", "maxLength": 16 },
+        "owner": { "type": "string", "minLength": 3, "maxLength": 24 },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "topicsCount": { "type": "integer" },
+        "followersCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "desc", "order", "color", "owner", "ownerUid", "topicsCount", "followersCount", "createdAt"]
+    },
+    "Topic": {
+      "title": "Topic",
+      "description": "A forum discussion topic with optional poll, Q&A solution, and moderation flag.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "node": { "type": "string", "minLength": 2, "maxLength": 32, "pattern": "^[a-z0-9\\-]+$" },
+        "author": { "type": "string", "minLength": 3, "maxLength": 24 },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "content": { "type": "string", "minLength": 2, "maxLength": 20000 },
+        "jualPrices": { "type": "array" },
+        "tags": { "type": "array" },
+        "pinned": { "type": "boolean" },
+        "locked": { "type": "boolean" },
+        "edited": { "type": "boolean" },
+        "isQuestion": { "type": "boolean" },
+        "solutionReplyId": { "type": "string", "maxLength": 128 },
+        "poll": { "type": "object" },
+        "hidden": { "type": "boolean" },
+        "replyCount": { "type": "integer" },
+        "views": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "lastAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "node", "author", "authorUid", "title", "content", "jualPrices", "tags", "pinned", "locked", "edited", "replyCount", "views", "createdAt", "lastAt", "updatedAt"]
+    },
+    "TopicRevision": {
+      "title": "TopicRevision",
+      "description": "Historical edit snapshot for a forum topic.",
+      "type": "object",
+      "properties": {
+        "topicId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "content": { "type": "string", "minLength": 2, "maxLength": 20000 },
+        "tags": { "type": "array" },
+        "editedBy": { "type": "string", "minLength": 3, "maxLength": 24 },
+        "editedByUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["topicId", "title", "content", "tags", "editedBy", "editedByUid", "createdAt"]
+    },
+    "PollVote": {
+      "title": "PollVote",
+      "description": "Single vote cast by a POSKO citizen on a topic poll.",
+      "type": "object",
+      "properties": {
+        "topicId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "username": { "type": "string", "minLength": 3, "maxLength": 24 },
+        "optionIdx": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["topicId", "uid", "username", "optionIdx", "createdAt"]
+    },
+    "SecretBlock": {
+      "title": "SecretBlock",
+      "description": "Paid [jual] block content protected until unlocked.",
+      "type": "object",
+      "properties": {
+        "parentId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "price": { "type": "integer" },
+        "secretText": { "type": "string", "maxLength": 20000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["parentId", "authorUid", "price", "secretText", "createdAt"]
+    },
+    "Reply": {
+      "title": "Reply",
+      "description": "A reply on a forum topic, supporting nested parentReplyId, quote metadata, and moderation visibility.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "topicId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "parentReplyId": { "type": "string", "maxLength": 128 },
+        "author": { "type": "string", "minLength": 3, "maxLength": 24 },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "content": { "type": "string", "minLength": 1, "maxLength": 20000 },
+        "jualPrices": { "type": "array" },
+        "quoteId": { "type": "string", "maxLength": 128 },
+        "quoteAuthor": { "type": "string", "maxLength": 24 },
+        "quoteSnippet": { "type": "string", "maxLength": 180 },
+        "edited": { "type": "boolean" },
+        "hidden": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "topicId", "author", "authorUid", "content", "jualPrices", "quoteId", "quoteAuthor", "quoteSnippet", "edited", "createdAt", "updatedAt"]
+    },
+    "Reaction": {
+      "title": "Reaction",
+      "description": "Quick emoji reaction on a topic or reply.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "username": { "type": "string", "minLength": 3, "maxLength": 24 },
+        "targetKind": { "type": "string", "enum": ["topic", "reply"] },
+        "targetId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "emoji": { "type": "string", "enum": ["like", "love", "fire", "idea", "laugh"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "username", "targetKind", "targetId", "emoji", "createdAt"]
+    },
+    "CoinTx": {
+      "title": "CoinTx",
+      "description": "POSKOIN ledger transaction.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "fromUser": { "type": "string", "maxLength": 24 },
+        "fromUid": { "type": "string", "maxLength": 128 },
+        "toUser": { "type": "string", "maxLength": 24 },
+        "toUid": { "type": "string", "maxLength": 128 },
+        "amount": { "type": "integer" },
+        "type": { "type": "string", "enum": ["welcome", "reward", "tip", "grant", "shop", "node", "unlock", "fee", "checkin", "solution"] },
+        "note": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fromUser", "fromUid", "toUser", "toUid", "amount", "type", "note", "createdAt"]
+    },
+    "DailyCheckin": {
+      "title": "DailyCheckin",
+      "description": "Daily POSKOIN check-in record for a citizen.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "username": { "type": "string", "minLength": 3, "maxLength": 24 },
+        "dateKey": { "type": "string", "minLength": 10, "maxLength": 10 },
+        "streak": { "type": "integer" },
+        "reward": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "username", "dateKey", "streak", "reward", "createdAt"]
+    },
+    "DirectThread": {
+      "title": "DirectThread",
+      "description": "1-on-1 direct message thread metadata between two citizens.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 3, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "participantUids": { "type": "array" },
+        "participants": { "type": "object" },
+        "lastMessage": { "type": "string", "maxLength": 300 },
+        "lastSenderUid": { "type": "string", "maxLength": 128 },
+        "unreadByUid": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "participantUids", "participants", "lastMessage", "lastSenderUid", "unreadByUid", "createdAt", "updatedAt"]
+    },
+    "DirectMessage": {
+      "title": "DirectMessage",
+      "description": "A single message inside a 1-on-1 direct message thread.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "threadId": { "type": "string", "minLength": 3, "maxLength": 128 },
+        "participantUids": { "type": "array" },
+        "senderUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "senderUsername": { "type": "string", "minLength": 3, "maxLength": 24 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "threadId", "participantUids", "senderUid", "senderUsername", "text", "createdAt"]
+    },
+    "ContentReport": {
+      "title": "ContentReport",
+      "description": "Citizen moderation report on a topic or reply.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetKind": { "type": "string", "enum": ["topic", "reply"] },
+        "targetId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "topicId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "nodeId": { "type": "string", "minLength": 2, "maxLength": 32 },
+        "nodeOwnerUid": { "type": "string", "maxLength": 128 },
+        "targetAuthor": { "type": "string", "minLength": 3, "maxLength": 24 },
+        "targetSnippet": { "type": "string", "maxLength": 240 },
+        "reporterUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "reporterUsername": { "type": "string", "minLength": 3, "maxLength": 24 },
+        "reason": { "type": "string", "enum": ["spam", "abuse", "scam", "offtopic", "other"] },
+        "note": { "type": "string", "maxLength": 400 },
+        "status": { "type": "string", "enum": ["open", "resolved", "dismissed"] },
+        "handledBy": { "type": "string", "maxLength": 24 },
+        "resolutionNote": { "type": "string", "maxLength": 240 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "targetKind", "targetId", "topicId", "nodeId", "nodeOwnerUid", "targetAuthor", "targetSnippet", "reporterUid", "reporterUsername", "reason", "note", "status", "handledBy", "resolutionNote", "createdAt", "updatedAt"]
+    },
+    "UserBlock": {
+      "title": "UserBlock",
+      "description": "Mute or block preference set by a citizen toward another citizen.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "targetUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "targetUsername": { "type": "string", "minLength": 3, "maxLength": 24 },
+        "targetUsernameLower": { "type": "string", "minLength": 3, "maxLength": 24 },
+        "mode": { "type": "string", "enum": ["mute", "block"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "targetUid", "targetUsername", "targetUsernameLower", "mode", "createdAt", "updatedAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Mention, reply, or best-answer notification for a user.",
+      "type": "object",
+      "properties": {
+        "recipientUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "user": { "type": "string", "minLength": 3, "maxLength": 24 },
+        "fromUser": { "type": "string", "minLength": 3, "maxLength": 24 },
+        "kind": { "type": "string", "enum": ["mention", "reply", "best_answer", "follow"] },
+        "topicId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 160 },
+        "snippet": { "type": "string", "maxLength": 120 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recipientUid", "user", "fromUser", "kind", "topicId", "title", "snippet", "read", "createdAt"]
+    },
+    "Unlock": {
+      "title": "Unlock",
+      "description": "Permanent purchase receipt for a [jual] content block.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "username": { "type": "string", "minLength": 3, "maxLength": 24 },
+        "kind": { "type": "string", "enum": ["topic", "reply"] },
+        "refId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "idx": { "type": "integer" },
+        "price": { "type": "integer" },
+        "fee": { "type": "integer" },
+        "author": { "type": "string", "minLength": 3, "maxLength": 24 },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "username", "kind", "refId", "idx", "price", "fee", "author", "authorUid", "createdAt"]
+    },
+    "FavoriteTopic": {
+      "title": "FavoriteTopic",
+      "description": "Bookmarked topic belonging to a user.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "username": { "type": "string", "minLength": 3, "maxLength": 24 },
+        "topicId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "username", "topicId", "createdAt"]
+    },
+    "NodeFollow": {
+      "title": "NodeFollow",
+      "description": "Followed Pos Jaga node belonging to a user.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "username": { "type": "string", "minLength": 3, "maxLength": 24 },
+        "nodeId": { "type": "string", "minLength": 2, "maxLength": 32 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "username", "nodeId", "createdAt"]
+    },
+    "UserFollow": {
+      "title": "UserFollow",
+      "description": "Public follower-to-target relationship between POSKO citizens.",
+      "type": "object",
+      "properties": {
+        "followerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "followerUsername": { "type": "string", "minLength": 3, "maxLength": 24 },
+        "followerUsernameLower": { "type": "string", "minLength": 3, "maxLength": 24 },
+        "targetUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetUsername": { "type": "string", "minLength": 3, "maxLength": 24 },
+        "targetUsernameLower": { "type": "string", "minLength": 3, "maxLength": 24 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["followerUid", "followerUsername", "followerUsernameLower", "targetUid", "targetUsername", "targetUsernameLower", "createdAt"]
+    },
+    "UserFile": {
+      "title": "UserFile",
+      "description": "Metadata for a per-user file uploaded to Google Drive and optionally attached to forum topics or replies.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "username": { "type": "string", "minLength": 3, "maxLength": 24, "pattern": "^[A-Za-z0-9_]{3,24}$" },
+        "driveFileId": { "type": "string", "minLength": 4, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "mimeType": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "size": { "type": "integer" },
+        "visibility": { "type": "string", "enum": ["public", "private"] },
+        "webViewLink": { "type": "string", "minLength": 12, "maxLength": 320, "pattern": "^https://(drive|docs)\\.google\\.com/.*$" },
+        "downloadLink": { "type": "string", "maxLength": 320 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "username", "driveFileId", "name", "mimeType", "size", "visibility", "webViewLink", "downloadLink", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserPrivate" },
+      "description": "Private user PII and role record."
+    },
+    "/profiles/{usernameLower}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Public POSKO citizen profiles without PII."
+    },
+    "/nodes/{nodeId}": {
+      "schema": { "$ref": "#/entities/ForumNode" },
+      "description": "Pos Jaga category nodes."
+    },
+    "/topics/{topicId}": {
+      "schema": { "$ref": "#/entities/Topic" },
+      "description": "Forum topics."
+    },
+    "/topics/{topicId}/secrets/{blockIdx}": {
+      "schema": { "$ref": "#/entities/SecretBlock" },
+      "description": "Protected paid [jual] content for topics."
+    },
+    "/topics/{topicId}/revisions/{revId}": {
+      "schema": { "$ref": "#/entities/TopicRevision" },
+      "description": "Edit history snapshots for forum topics."
+    },
+    "/poll_votes/{voteId}": {
+      "schema": { "$ref": "#/entities/PollVote" },
+      "description": "Per-user votes on topic polls."
+    },
+    "/replies/{replyId}": {
+      "schema": { "$ref": "#/entities/Reply" },
+      "description": "Topic replies."
+    },
+    "/replies/{replyId}/secrets/{blockIdx}": {
+      "schema": { "$ref": "#/entities/SecretBlock" },
+      "description": "Protected paid [jual] content for replies."
+    },
+    "/reactions/{reactionId}": {
+      "schema": { "$ref": "#/entities/Reaction" },
+      "description": "Quick emoji reactions on topics and replies."
+    },
+    "/coin_tx/{txId}": {
+      "schema": { "$ref": "#/entities/CoinTx" },
+      "description": "POSKOIN transaction ledger."
+    },
+    "/checkins/{checkinId}": {
+      "schema": { "$ref": "#/entities/DailyCheckin" },
+      "description": "Daily POSKOIN check-in logs."
+    },
+    "/dm_threads/{threadId}": {
+      "schema": { "$ref": "#/entities/DirectThread" },
+      "description": "1-on-1 direct message conversation threads."
+    },
+    "/dm_threads/{threadId}/messages/{msgId}": {
+      "schema": { "$ref": "#/entities/DirectMessage" },
+      "description": "Messages inside a direct message thread."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/ContentReport" },
+      "description": "Moderation reports submitted by citizens."
+    },
+    "/user_blocks/{blockId}": {
+      "schema": { "$ref": "#/entities/UserBlock" },
+      "description": "Citizen mute and block list."
+    },
+    "/notifs/{notifId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "User mention, reply, and Q&A notifications."
+    },
+    "/unlocks/{unlockId}": {
+      "schema": { "$ref": "#/entities/Unlock" },
+      "description": "Permanent [jual] unlock receipts."
+    },
+    "/favs/{favId}": {
+      "schema": { "$ref": "#/entities/FavoriteTopic" },
+      "description": "Bookmarked topics."
+    },
+    "/node_favs/{nfavId}": {
+      "schema": { "$ref": "#/entities/NodeFollow" },
+      "description": "Followed Pos Jaga nodes."
+    },
+    "/user_follows/{followId}": {
+      "schema": { "$ref": "#/entities/UserFollow" },
+      "description": "Citizen follow relationships (follower -> target)."
+    },
+    "/user_files/{fileId}": {
+      "schema": { "$ref": "#/entities/UserFile" },
+      "description": "Per-user Google Drive file metadata records."
+    }
+  }
+}

@@ -4,65 +4,80 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>POSKO — Pusat Obrolan &amp; Sharing Komunitas Online</title>
-<meta name="description" content="POSKO (Pusat Obrolan & Sharing Komunitas Online) — forum warga buat ngobrol, sharing, dan tanya jawab. Selalu siaga, selalu ada obrolan.">
-<meta name="theme-color" content="#0a3d28">
+<meta name="description" content="Forum warga Indonesia untuk berdiskusi, tanya jawab Q&amp;A, poling opini, dan berbagi wawasan di berbagai Pos Jaga POSKO.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0b5a34">
+<link rel="icon" type="image/png" href="/assets/poskoin-logo.png">
+<link rel="canonical" href="/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="POSKO">
 <meta property="og:locale" content="id_ID">
-<meta property="og:title" content="POSKO — Pusat Obrolan & Sharing Komunitas Online">
-<meta property="og:description" content="Forum warga buat ngobrol, sharing, dan tanya jawab. Selalu siaga, selalu ada obrolan.">
-<meta property="og:url" content="https://www.poskoo.my.id/">
-<meta property="og:image" content="https://www.poskoo.my.id/assets/og-posko.jpg">
+<meta property="og:title" content="POSKO — Pusat Obrolan &amp; Sharing Komunitas Online">
+<meta property="og:description" content="Forum warga Indonesia untuk berdiskusi, tanya jawab Q&amp;A, poling opini, dan berbagi wawasan di berbagai Pos Jaga POSKO.">
+<meta property="og:url" content="/">
+<meta property="og:image" content="/assets/og-posko.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Logo POSKO — Pusat Obrolan & Sharing Komunitas Online">
+<meta property="og:image:alt" content="Logo POSKO — Pusat Obrolan &amp; Sharing Komunitas Online">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="POSKO — Pusat Obrolan & Sharing Komunitas Online">
-<meta name="twitter:description" content="Forum warga buat ngobrol, sharing, dan tanya jawab. Selalu siaga, selalu ada obrolan.">
-<meta name="twitter:image" content="https://www.poskoo.my.id/assets/og-posko.jpg">
-<link rel="stylesheet" href="assets/app.css">
+<meta name="twitter:title" content="POSKO — Pusat Obrolan &amp; Sharing Komunitas Online">
+<meta name="twitter:description" content="Forum warga Indonesia untuk berdiskusi, tanya jawab Q&amp;A, poling opini, dan berbagi wawasan di berbagai Pos Jaga POSKO.">
+<meta name="twitter:image" content="/assets/og-posko.jpg">
+<script type="application/ld+json" id="posko-ld">{"@context":"https://schema.org","@type":"WebSite","name":"POSKO","alternateName":"Pusat Obrolan & Sharing Komunitas Online","inLanguage":"id-ID"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<script>
+(function(){try{var r=localStorage.getItem("posko_ui_prefs");if(!r)return;var p=JSON.parse(r),d=document.documentElement;var dark=p.theme==="dark"||(p.theme==="system"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);if(dark)d.classList.add("theme-dark");if(p.density==="compact")d.classList.add("density-compact");if(p.textSize==="large")d.classList.add("text-large");}catch(e){}})();
+</script>
+<link rel="stylesheet" href="/assets/app.css">
 </head>
 <body>
 
 <div id="loadbar"><i></i></div>
-<div id="topbar">
+<header id="topbar">
   <div class="inner">
-    <div>
+    <div class="top-left">
       <a class="logo" href="#/">POS<span>KO</span></a>
-      <div class="tagline">Pusat Obrolan &amp; Sharing Komunitas Online — selalu siaga, selalu ada obrolan</div>
+      <nav class="top-nav" aria-label="Navigasi utama">
+        <a href="#/" data-nav="home">Beranda</a>
+        <a href="#/pos" data-nav="pos">Peta Pos</a>
+        <a href="#/new" data-nav="new">Buat Topik</a>
+      </nav>
     </div>
     <div class="spacer"></div>
-    <button id="search-toggle" type="button" aria-label="Cari topik"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M15.8 15.8 L21.5 21.5"/></svg></button>
+    <button id="search-toggle" type="button" aria-label="Cari topik"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M15.8 15.8 L21.5 21.5"/></svg></button>
     <form class="searchbox" id="search-form">
-      <input type="text" id="search-input" placeholder="Cari topik…">
+      <input type="text" id="search-input" placeholder="Cari topik atau warga…">
       <button class="btn" type="submit">Cari</button>
     </form>
     <div class="navuser" id="nav-user"></div>
   </div>
-</div>
+</header>
 
 <div id="wrap">
-  <div id="main"><div id="flash"></div><div id="view"></div></div>
-  <div id="side"></div>
+  <main id="main"><div id="flash"></div><div id="view"></div></main>
+  <aside id="side"></aside>
 </div>
 
 <footer>
   <div class="foot-in">
+    <div class="foot-base">
+      <span>© 2026 POSKO · Pusat Obrolan &amp; Sharing Komunitas Online</span>
+    </div>
     <div class="foot-links" id="foot-links">
-      <a href="#/">Beranda</a>
+      <a href="#/leaderboard">Peringkat</a>
       <a href="#/dokumen">Dokumen</a>
       <a href="#/about">Tentang</a>
-      <a href="#/login">Masuk</a>
-      <a href="#/register">Daftar</a>
-    </div>
-    <div class="foot-base">
-      <span>© 2026 POSKO · Selalu siaga, selalu ada obrolan</span>
-      <span id="demo-badge">MODE DEMO (data contoh)</span>
     </div>
   </div>
 </footer>
 
-<script src="assets/app.js"></script>
+<nav id="mobile-nav" aria-label="Navigasi cepat mobile"></nav>
+<div id="modal-root"></div>
+
+<script type="module" src="/assets/firebase-client.js"></script>
+<script defer src="/assets/app.js"></script>
 </body>
 </html>
